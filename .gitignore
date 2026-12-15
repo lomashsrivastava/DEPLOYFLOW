@@ -1,0 +1,38 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node & Frontend Build
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Local Caches, Tools, Volumes & Backups
+.cache/
+.tools/
+data/
+backups/
+*.sql
+*.dump
+*.bak
+*.tar.gz
+
+# Secrets & Environment Files
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+*.p12
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

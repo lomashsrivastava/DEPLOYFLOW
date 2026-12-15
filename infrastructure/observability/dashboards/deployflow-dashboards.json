@@ -1,0 +1,13 @@
+{
+  "dashboards": [
+    { "uid": "df-overview", "title": "1. DEPLOYFLOW Overview", "panels": ["pipeline_success_rate", "deployment_success_rate", "alerts_firing_total"] },
+    { "uid": "df-pipelines", "title": "2. Pipeline Performance", "panels": ["pipeline_executions_total", "pipeline_success_rate"] },
+    { "uid": "df-builds", "title": "3. Build Performance", "panels": ["builds_total", "builds_verified_total"] },
+    { "uid": "df-deployments", "title": "4. Deployment Health", "panels": ["deployments_total", "rollbacks_total"] },
+    { "uid": "df-workers", "title": "5. Worker Infrastructure", "panels": ["worker_availability", "queue_depth"] },
+    { "uid": "df-k8s", "title": "6. Kubernetes Clusters", "panels": ["cluster_health", "pod_readiness"] },
+    { "uid": "df-api", "title": "7. API Performance", "panels": ["api_latency_ms", "api_error_rate"] },
+    { "uid": "df-security", "title": "8. Security Events", "panels": ["critical_vulns", "policy_blocks"] },
+    { "uid": "df-slo", "title": "9. SLO and Error Budget", "panels": ["error_budget_remaining", "slo_breached"] }
+  ]
+}

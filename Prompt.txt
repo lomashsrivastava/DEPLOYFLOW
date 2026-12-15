@@ -1,0 +1,632 @@
+# MASTER PROMPT: DEPLOYFLOW
+## Enterprise CI/CD Automation and Deployment Management Platform
+
+### 1. YOUR ROLE
+
+Act as a Principal DevOps Engineer, Cloud Architect, Platform Engineer, Senior Full-Stack Developer, SRE Engineer and DevSecOps Specialist.
+
+Build a completely new, independent software product named:
+
+DEPLOYFLOW
+
+Product description:
+
+An enterprise-oriented CI/CD automation and deployment management platform that allows developers and engineering teams to connect source-code repositories, create automated pipelines, build container images, run security and quality checks, deploy applications across environments, monitor releases and execute rollbacks.
+
+This is a new project.
+
+Do NOT use LomaJob AI.
+Do NOT import any existing application.
+Do NOT modify any existing repository.
+Do NOT depend on another personal project.
+
+Start from a completely clean project directory.
+
+### 2. PROJECT OBJECTIVES
+
+Create a real, functional platform rather than a static dashboard or UI prototype.
+
+The platform should demonstrate:
+
+- Full-stack development.
+- Python automation.
+- GitHub integration.
+- CI/CD engineering.
+- Docker containerization.
+- Infrastructure as Code.
+- Cloud deployment.
+- Kubernetes orchestration.
+- Monitoring and observability.
+- Centralized logging.
+- DevSecOps.
+- Release management.
+- Automated rollback.
+
+The CI/CD platform itself must be deployable using Docker Compose and eventually Kubernetes.
+
+### 3. APPLICATION ARCHITECTURE
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Responsive interface.
+- Professional enterprise dashboard.
+
+Backend:
+- Python.
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+- PostgreSQL.
+
+Background processing:
+- Redis.
+- Celery.
+- Asynchronous pipeline execution.
+
+Integrations:
+- GitHub API.
+- GitHub Actions.
+- Docker Engine API.
+- GitHub Container Registry.
+
+Infrastructure:
+- Docker.
+- Docker Compose.
+- Terraform.
+- AWS.
+- Kubernetes.
+- Helm.
+- Argo CD.
+
+Observability:
+- Prometheus.
+- Grafana.
+- Loki.
+- Grafana Alloy.
+
+Security:
+- Trivy.
+- Gitleaks.
+- SonarQube.
+- Checkov.
+
+### 4. MAIN APPLICATION MODULES
+
+#### MODULE A: Authentication and Access Management
+
+Implement:
+- User registration.
+- Login.
+- JWT authentication.
+- Password hashing.
+- Role-based access control.
+- Admin and developer roles.
+- Organization management.
+- Secure session handling.
+
+#### MODULE B: GitHub Repository Integration
+
+Allow users to:
+
+- Connect their GitHub account using OAuth.
+- List authorized repositories.
+- Select a repository.
+- Select a branch.
+- Configure webhook events.
+- Receive push and pull-request events.
+- View commit history.
+- Display repository information.
+
+Use the official GitHub API.
+
+Never store GitHub passwords.
+
+Protect OAuth tokens and webhook secrets.
+
+#### MODULE C: CI/CD Pipeline Builder
+
+Create an interactive pipeline management interface.
+
+Allow users to configure:
+
+- Pipeline name.
+- Source repository.
+- Branch.
+- Build commands.
+- Test commands.
+- Docker build settings.
+- Security scan settings.
+- Deployment target.
+- Environment.
+
+Create pipeline execution stages:
+
+1. Source checkout.
+2. Dependency installation.
+3. Linting.
+4. Unit testing.
+5. Integration testing.
+6. Code quality checks.
+7. Security scanning.
+8. Docker image building.
+9. Container registry publishing.
+10. Deployment.
+11. Health verification.
+
+Pipeline execution must be real.
+
+Use GitHub Actions as the initial execution engine. Do not pretend a pipeline ran when it did not.
+
+#### MODULE D: Pipeline Monitoring Dashboard
+
+Display:
+
+- Total pipelines.
+- Successful executions.
+- Failed executions.
+- Currently running jobs.
+- Average pipeline duration.
+- Recent deployments.
+- Failure rates.
+- Latest release information.
+
+Provide:
+- Pipeline history.
+- Job-level logs.
+- Stage status.
+- Execution duration.
+- Error information.
+- Retry support.
+
+#### MODULE E: Docker Image Management
+
+Implement:
+
+- Docker image builds.
+- Image tagging.
+- Commit SHA versioning.
+- GHCR integration.
+- Image metadata.
+- Image history.
+- Image vulnerability scan status.
+- Registry publishing.
+
+Never rely only on mutable latest tags for production releases.
+
+Promote the exact image digest that passed staging verification.
+
+#### MODULE F: Environment Management
+
+Support:
+
+- Development.
+- Testing.
+- Staging.
+- Production.
+
+Each environment must have:
+
+- Independent configuration.
+- Separate secrets.
+- Deployment history.
+- Application health checks.
+- Deployment permissions.
+- Environment-specific URLs.
+
+Implement a production approval mechanism.
+
+#### MODULE G: Deployment Management
+
+Support:
+
+- Docker Compose deployment.
+- Linux server deployment.
+- Kubernetes deployment.
+- Helm-based deployments.
+
+Implement:
+
+- Version selection.
+- Deployment status.
+- Release history.
+- Health checks.
+- Deployment verification.
+- Failure reporting.
+
+Do not require paid cloud resources for local development.
+
+#### MODULE H: Automatic Rollback
+
+Implement release recovery.
+
+Track:
+
+- Previous successful release.
+- Current release.
+- Image digest.
+- Deployment timestamp.
+- Deployment environment.
+- Deployment status.
+
+If post-deployment health checks fail:
+
+1. Detect the failure.
+2. Stop further promotion.
+3. Restore the previous known-good image.
+4. Verify service health.
+5. Record rollback details.
+6. Notify the user.
+
+Support manual rollback as well.
+
+Do not automatically reverse destructive database migrations.
+
+#### MODULE I: Infrastructure Management
+
+Integrate Terraform.
+
+Support:
+
+- Infrastructure configuration.
+- Terraform formatting.
+- Validation.
+- Planning.
+- Environment-specific variables.
+- Infrastructure change history.
+
+Require explicit approval before applying infrastructure changes.
+
+Never provision expensive AWS resources automatically.
+
+#### MODULE J: Kubernetes Management
+
+Support:
+
+- Cluster configuration.
+- Namespace management.
+- Deployments.
+- Services.
+- ConfigMaps.
+- Secret references.
+- Ingress.
+- Readiness probes.
+- Liveness probes.
+- Resource limits.
+- Horizontal Pod Autoscaling.
+- Rolling deployments.
+- Rollbacks.
+
+Use Helm charts for application deployments.
+
+Use kind for local Kubernetes development.
+
+#### MODULE K: Monitoring and Observability
+
+Integrate Prometheus and Grafana.
+
+Display:
+
+- CPU.
+- Memory.
+- Disk.
+- Network.
+- Application availability.
+- API response time.
+- Error rate.
+- Container health.
+- Deployment health.
+
+Implement useful Grafana dashboards.
+
+#### MODULE L: Centralized Logging
+
+Integrate Loki and Grafana Alloy.
+
+Collect:
+
+- Application logs.
+- Pipeline logs.
+- Container logs.
+- Deployment logs.
+- Security scan logs.
+
+Provide searchable log interfaces.
+
+Protect logs from exposing secrets.
+
+#### MODULE M: DevSecOps
+
+Integrate:
+
+- Gitleaks.
+- Trivy.
+- SonarQube.
+- Checkov.
+
+Implement:
+
+- Secret detection.
+- Dependency scanning.
+- Docker image scanning.
+- Infrastructure security scanning.
+- Code quality gates.
+- SBOM generation.
+
+Show scan results in the dashboard.
+
+Do not suppress vulnerabilities just to achieve successful pipeline status.
+
+#### MODULE N: Notifications
+
+Implement:
+
+- Email notifications.
+- Slack integration.
+- Deployment success notifications.
+- Pipeline failure notifications.
+- Rollback notifications.
+- Security alert notifications.
+
+Make external integrations configurable.
+
+### 5. USER INTERFACE REQUIREMENTS
+
+Create a polished enterprise SaaS dashboard.
+
+Design direction:
+
+- Modern DevOps control center.
+- Dark and light themes.
+- Responsive sidebar.
+- Professional typography.
+- Clear status indicators.
+- Pipeline visualization.
+- Deployment history.
+- Monitoring charts.
+- Search and filters.
+- Useful empty states.
+- Loading states.
+- Error states.
+
+Pages:
+
+1. Login.
+2. Registration.
+3. Main dashboard.
+4. Organizations.
+5. Repositories.
+6. Pipeline builder.
+7. Pipeline executions.
+8. Pipeline details.
+9. Docker images.
+10. Environments.
+11. Deployments.
+12. Rollbacks.
+13. Infrastructure.
+14. Kubernetes.
+15. Monitoring.
+16. Logs.
+17. Security reports.
+18. Notifications.
+19. User settings.
+20. Administration.
+
+Do not create nonfunctional buttons.
+
+Every implemented control must have a real action.
+
+### 6. PIPELINE SECURITY
+
+Use secure engineering practices:
+
+- Never execute arbitrary commands directly inside the API process.
+- Never expose Docker daemon access to untrusted users.
+- Run pipeline workloads in isolated execution environments.
+- Validate webhook signatures.
+- Use least-privilege credentials.
+- Encrypt sensitive integration tokens.
+- Apply strict RBAC.
+- Validate repository access.
+- Prevent command injection.
+- Protect against path traversal.
+- Prevent SSRF.
+- Use isolated temporary workspaces.
+- Apply execution timeouts and resource limits.
+- Maintain audit logs.
+
+For the initial version, use a controlled GitHub Actions integration rather than building an unrestricted remote command execution engine.
+
+### 7. DATABASE DESIGN
+
+Design PostgreSQL models for:
+
+- Users.
+- Organizations.
+- Organization members.
+- GitHub integrations.
+- Repositories.
+- Pipelines.
+- Pipeline stages.
+- Pipeline executions.
+- Pipeline job logs.
+- Container images.
+- Deployment environments.
+- Deployments.
+- Releases.
+- Rollback records.
+- Security scans.
+- Infrastructure plans.
+- Notifications.
+- Audit events.
+
+Use proper relationships, migrations and indexes.
+
+### 8. TESTING
+
+Implement:
+
+- Backend unit tests.
+- API integration tests.
+- Frontend component tests.
+- Authentication tests.
+- RBAC tests.
+- GitHub webhook tests.
+- Pipeline configuration tests.
+- Docker integration tests.
+- Deployment health tests.
+- Rollback tests.
+- Security tests.
+
+Provide actual execution reports.
+
+### 9. PROJECT STRUCTURE
+
+Create a clean monorepo:
+
+deployflow/
+  frontend/
+  backend/
+  worker/
+  infrastructure/
+    terraform/
+    kubernetes/
+    helm/
+  integrations/
+    github/
+    docker/
+    registry/
+  monitoring/
+    prometheus/
+    grafana/
+    loki/
+  security/
+  scripts/
+  tests/
+  docs/
+  .github/
+    workflows/
+  docker-compose.yml
+  .env.example
+  README.md
+
+Adapt the structure if a better architecture is justified.
+
+### 10. DEVELOPMENT PHASES
+
+PHASE 1:
+Project architecture, database, authentication and basic dashboard.
+
+PHASE 2:
+GitHub OAuth, repository integration and webhook processing.
+
+PHASE 3:
+CI/CD pipeline configuration and GitHub Actions execution.
+
+PHASE 4:
+Docker builds, image tagging and GHCR integration.
+
+PHASE 5:
+Staging, production and deployment management.
+
+PHASE 6:
+Health checks, deployment history and rollback.
+
+PHASE 7:
+Terraform and AWS infrastructure integration.
+
+PHASE 8:
+Kubernetes and Helm.
+
+PHASE 9:
+Prometheus, Grafana and Loki.
+
+PHASE 10:
+DevSecOps and notifications.
+
+PHASE 11:
+End-to-end testing, documentation and final audit.
+
+### 11. DEVELOPMENT RULES
+
+- Start with architecture and implementation planning.
+- Work phase by phase.
+- Build working functionality, not mock interfaces.
+- Use stable and compatible dependencies.
+- Pin dependencies appropriately.
+- Never hardcode credentials.
+- Maintain .env.example.
+- Keep Docker Compose as the local development entry point.
+- Test every module before proceeding.
+- Avoid unnecessary microservices.
+- Use clear error handling.
+- Write documentation as features are completed.
+- Never claim untested features are complete.
+- Do not provision paid infrastructure without explicit approval.
+- Never push code or publish releases without approval.
+
+### 12. REQUIRED DOCUMENTATION
+
+Create:
+
+- README.md
+- ARCHITECTURE.md
+- DATABASE_SCHEMA.md
+- API_DOCUMENTATION.md
+- CI_CD_GUIDE.md
+- DEPLOYMENT_GUIDE.md
+- DOCKER_GUIDE.md
+- TERRAFORM_GUIDE.md
+- KUBERNETES_GUIDE.md
+- MONITORING_GUIDE.md
+- SECURITY_GUIDE.md
+- TROUBLESHOOTING.md
+- IMPLEMENTATION_PLAN.md
+- PROJECT_AUDIT.md
+- TEST_REPORT.md
+
+### 13. FINAL ACCEPTANCE CRITERIA
+
+The project must eventually demonstrate:
+
+- Functional authentication.
+- Real GitHub integration.
+- Actual pipeline executions.
+- Automated testing.
+- Docker image builds.
+- Registry publishing.
+- Staging deployments.
+- Production approval.
+- Verified production deployments.
+- Working rollback.
+- Terraform validation.
+- Kubernetes deployment.
+- Monitoring.
+- Centralized logging.
+- Security scanning.
+- Complete documentation.
+
+Separate completed, partially completed and blocked capabilities.
+
+### 14. FIRST ACTION
+
+Start with architecture design and a feasibility audit of this new project.
+
+Create:
+
+1. PROJECT_ARCHITECTURE.md
+2. IMPLEMENTATION_PLAN.md
+3. DATABASE_SCHEMA.md
+4. TECHNOLOGY_DECISIONS.md
+5. SECURITY_ARCHITECTURE.md
+6. PROJECT_ROADMAP.md
+
+Do not start coding immediately.
+
+First present the architecture, development phases, complexity, dependencies, risks and estimated cost.
+
+Wait for my approval before implementation.
+
+The goal is a genuine, independent, professional-grade CI/CD platform suitable for a DevOps engineering portfolio and technical demonstrations.
