@@ -1,53 +1,56 @@
 # DEPLOYFLOW
 
-**Enterprise CI/CD Automation and Deployment Management Platform**
+**Enterprise CI/CD Automation, GitOps, DevSecOps & Internal Developer Platform (Phases 1–20)**
 
-All source code, virtual environments (`.venv`), Node dependencies (`frontend/node_modules`), local caches (`.cache/`), and persistent data volumes (`data/`) are contained inside `E:\Workplace\Active Projects\DEPLOYFLOW`.
+All source code, virtual environments (`.venv/`), Node dependencies (`frontend/node_modules/`), local caches (`.cache/`), backups (`backups/`), and persistent data volumes (`data/`) are contained inside `E:\Workplace\Active Projects\DEPLOYFLOW`.
 
-## Current Status
-- **Phase 1**: Complete (23-table PostgreSQL schema, Argon2id/JWT auth, Refresh token rotation, 4-tier RBAC, Core Dashboard).
-- **Phase 2**: Complete (GitHub OAuth + PKCE, encrypted token storage, repository discovery/sync, HMAC-SHA256 webhook receiver, `webhook_deliveries` replay protection, Repositories & GitHub UI).
-- **Phase 3**: Complete (Safe YAML parser & DAG validation, deterministic GitHub Actions workflow generator, Contents API publication, `workflow_dispatch` execution, `workflow_run`/`workflow_job` sync, SSRF-safe & secret-redacted job logs, Visual Pipeline Builder).
-- **Phase 4**: Complete (Controlled Buildx worker, `.dockerignore` baseline & context security, Dockerfile validation, immutable `sha-<40>` tagging, GHCR OCI v2 digest verification, SPDX/CycloneDX SBOM generation, Docker Images & Builds UI).
-- **Phase 5**: Complete (Deployment environments, `MultiFernet`-encrypted environment secrets, SSRF-validated deployment targets, row-locked production approval workflows, digest-only multi-target deployment orchestration, redacted logs, Environments/Targets/Approvals/Deployments UI).
-- **Phase 6**: Complete (Release management, environment promotions, SSRF-safe health checks, manual & policy-triggered automatic rollbacks).
-- **Phase 7**: Complete (Terraform workspaces, HCL policy checks, explicit plan approval & apply, MultiFernet-encrypted state records, drift detection, approved module catalog).
-- **Phase 8**: Complete (Kubernetes cluster registration with encrypted credentials, manifest security validator, Helm releases, multi-cluster digest-pinned rollouts).
-- **Phase 9**: Complete (Prometheus `/metrics/prometheus`, correlation & trace headers, redacted centralized logs, deduplicated alert rules/events, SLO error budgets, 9 Grafana dashboard definitions).
-- **Phase 10**: Complete (Trivy/Gitleaks/Semgrep/Checkov scan orchestration, deduplicated vulnerabilities, blocking security policies & expiring exceptions, Cosign signature/provenance metadata, cooldown-deduplicated notifications, 6 Security UI pages).
-- **Phase 11**: Complete (`GET /api/v1/readiness-report`, MVP E2E test suites, operational documentation).
-- **Phase 12**: Complete (GitOps applications, immutable commit SHA desired state, drift detection, policy-controlled reconciliation).
-- **Phase 13**: Complete (Progressive delivery: rolling, blue-green, and canary rollouts gated by health telemetry and security policies).
-- **Phase 14**: Complete (SLSA v1 provenance records, Cosign signer/digest trust verification, `audit`/`warn`/`block` enforcement).
-- **Phase 15**: Complete (PR-triggered ephemeral preview environments, fork PR secret isolation, TTL expiration, idempotent cleanup, Celery Beat scheduled TTL cleanup).
-- **Phase 16**: Complete (Enterprise Governance: OPA policy evaluation, Vault secret references, OIDC provider configs, Governance UI).
-- **Phase 17**: Complete (DORA metrics calculated from persisted records with honest `unavailable` reporting, FinOps budgets & cost tracking, Analytics UI).
-- **Phase 18**: Complete (AI DevOps Intelligence: secret-redacted error classification, risk scoring, anomaly detection, AI Intelligence UI).
-- **Phase 19**: Complete (Internal Developer Platform: Service Catalog, dependency DAG cycle detection, golden-path templates, Catalog UI).
-- **Phase 20**: Complete (Production hardening: OpenAPI deduplication, HTTP security headers middleware, schema backup verification, low-concurrency benchmarks).
+## 1. Architecture & Technology Stack
+- **Backend:** Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic (`f9b07778a95a`), Celery + Redis 7.
+- **Database:** PostgreSQL 16 (`70` tables in `public`: `alembic_version` + `69` application tables) with composite tenant foreign keys `(id, organization_id)`.
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide icons.
+- **Details:** See [ARCHITECTURE.md](docs/ARCHITECTURE.md) and [SECURITY_MODEL.md](docs/SECURITY_MODEL.md).
 
-**Verified Totals:** `69` PostgreSQL tables | Alembic head `f9b07778a95a` | `169` OpenAPI paths | `49` backend tests passed | `36` frontend tests passed.
+## 2. Phase 1–20 Feature Matrix
 
-## Quick Start (Core Profile)
+| Phases | Scope | Status |
+|---|---|---|
+| 1–2 | Auth (Argon2id, JWT rotation), 4-tier RBAC, composite tenant FKs, GitHub OAuth PKCE & HMAC webhooks | Complete |
+| 3–4 | Safe YAML CI pipeline builder, GitHub Actions workflow gen, Docker Buildx, `sha-<40>` tags, GHCR & SBOM | Complete (CLI/GHCR simulated when unconfigured) |
+| 5–6 | Environments, `MultiFernet` secrets, approvals, multi-target deployments, releases & rollbacks | Complete (`mock_sandbox` adapter) |
+| 7–8 | Terraform workspaces/plans/drift, Kubernetes cluster registration, manifest validation & Helm | Complete (Simulated external CLIs) |
+| 9–10 | Prometheus metrics, correlation/trace headers, alerts/SLOs, DevSecOps scans & blocking gates | Complete (Simulated scanners) |
+| 11–15 | Readiness report, GitOps drift/reconcile, progressive canary/blue-green, SLSA provenance, PR previews + Celery Beat TTL | Complete (Simulated adapters) |
+| 16–20 | Governance enforcement + Redis OIDC/JWKS, DORA & FinOps, deterministic AI, Service Catalog/IDP, security headers & full backup/restore | Complete (Documented limitations) |
 
-1. Copy `.env.example` to `.env` and configure secrets (plus `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` for live GitHub OAuth).
-2. Start PostgreSQL 16 and Redis 7 (`core` profile):
-   ```powershell
-   docker compose --profile core up -d --wait
-   ```
-3. Run Alembic migrations & start the FastAPI backend:
-   ```powershell
-   cd backend
-   ..\.venv\Scripts\alembic.exe -c alembic.ini upgrade head
-   ..\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
-   ```
-4. Start the React + Vite frontend:
-   ```powershell
-   cd frontend
-   npm run dev
-   ```
-5. Run automated tests:
-   ```powershell
-   cd backend; ..\.venv\Scripts\pytest.exe -v
-   cd frontend; npm test; npm run build
-   ```
+## 3. Installation & Startup
+See [INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md):
+```powershell
+docker compose --profile core up -d --wait
+cd backend; ..\.venv\Scripts\alembic.exe -c alembic.ini upgrade head
+..\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+cd frontend; npm run dev
+```
+
+## 4. End-to-End Demonstration & Screenshots
+Run the 17-step synthetic demonstration:
+```powershell
+cd backend; ..\.venv\Scripts\python.exe ..\scripts\run_portfolio_demo.py
+```
+See [DEMO_GUIDE.md](docs/DEMO_GUIDE.md) and [DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md) for browser screenshot instructions across `/`, `/pipelines`, `/images`, `/deployments`, `/gitops`, `/governance`, `/analytics`, `/ai-intelligence`, and `/catalog`.
+
+## 5. Testing
+```powershell
+cd backend; ..\.venv\Scripts\pytest.exe -v
+cd frontend; npm test -- --run; npx tsc --noEmit; npm run build
+```
+
+## 6. Security Features
+Argon2id hashing, JWT refresh-token rotation & reuse detection, `MultiFernet` encryption at rest, composite PostgreSQL tenant FKs, SSRF & path-traversal validation, HTTP security headers (`nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`, `CSP`), Redis-backed OIDC PKCE + JWKS verification, and execution-boundary governance gates. See [SECURITY_MODEL.md](docs/SECURITY_MODEL.md).
+
+## 7. Real vs. Simulated Integrations & Known Limitations
+- **Real:** PostgreSQL 16, Redis 7, Auth/RBAC/Audit, full `pg_dump`/`pg_restore` backup, DORA/FinOps DB analytics, deterministic AI failure/risk engine, `PyJWT` JWKS verification (test fixtures).
+- **Simulated / Unavailable:** `trivy`, `gitleaks`, `semgrep`, `checkov`, `cosign`, `syft`, `terraform`, `helm`, `opa`, live K8s/ingress, external Vault/OIDC IdP, external LLMs, and optional Celery Beat worker in `core` profile.
+- See [INTEGRATION_CAPABILITIES.md](docs/INTEGRATION_CAPABILITIES.md) and [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+
+## 8. Backup & Recovery
+Full PostgreSQL custom backups (`pg_dump -Fc`) are stored in `backups/` (excluded from Git) with SHA-256 verification and isolated restore testing via `app/services/backup_service.py`. See [PHASE_20_BACKUP_RESTORE_REPORT.md](docs/PHASE_20_BACKUP_RESTORE_REPORT.md).
