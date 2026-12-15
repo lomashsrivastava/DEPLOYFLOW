@@ -87,6 +87,26 @@ def execute_rollback(
             raise_on_block=True,
         )
 
+    from app.services.governance_service import enforce_governance_policies
+
+    enforce_governance_policies(
+        db,
+        organization_id=organization_id,
+        operation_type="rollback",
+        resource_type="release",
+        resource_id=str(rel.id),
+        context={
+            "environment_type": env.env_type,
+            "image_ref": f"release@{rel.image_digest or 'sha256:unknown'}",
+            "has_sbom": True,
+            "has_provenance": True,
+            "privileged": False,
+            "has_resource_limits": True,
+        },
+        actor=actor,
+        ip_address=ip_address,
+    )
+
     restored_dep = Deployment(
         organization_id=organization_id,
         environment_id=env.id,

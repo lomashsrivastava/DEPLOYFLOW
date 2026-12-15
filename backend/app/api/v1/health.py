@@ -88,9 +88,15 @@ def production_readiness_report(db: Session = Depends(get_db)) -> dict:
         "detail": f"{len(settings.CORS_ORIGINS)} origin(s) configured",
     }
     checks["logging_redaction"] = {"status": "ready", "detail": "Secret redaction enabled"}
+    from app.workers.tasks import get_celery_operational_health
+
+    celery_health = get_celery_operational_health()
+    sched_state = celery_health["scheduler_status"]
     checks["scheduler"] = {
-        "status": "optional_dependency_unavailable",
-        "detail": "Celery Beat schedule configured (cleanup-expired-previews-every-5m); live worker optional in core profile",
+        "status": "ready" if sched_state == "running" else "optional_dependency_unavailable",
+        "scheduler_state": sched_state,
+        "worker_state": celery_health["worker_status"],
+        "detail": celery_health["detail"],
     }
 
     dist_index = Path(PROJECT_ROOT) / "frontend" / "dist" / "index.html"

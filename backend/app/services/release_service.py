@@ -200,6 +200,27 @@ def promote_release(
         raise_on_block=True,
     )
 
+    from app.services.governance_service import enforce_governance_policies
+
+    enforce_governance_policies(
+        db,
+        organization_id=organization_id,
+        operation_type="release_promotion",
+        resource_type="release",
+        resource_id=str(rel.id),
+        context={
+            "environment_type": target_env.env_type,
+            "image_ref": image.canonical_ref or f"{image.registry}/{image.image_name}@{image.digest}",
+            "registry": image.registry,
+            "has_sbom": bool(image.sbom_json or image.sbom_artifact_path),
+            "has_provenance": True,
+            "privileged": False,
+            "has_resource_limits": True,
+        },
+        actor=actor,
+        ip_address=ip_address,
+    )
+
     targets = (
         db.query(DeploymentTarget)
         .filter(

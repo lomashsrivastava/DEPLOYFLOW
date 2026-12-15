@@ -267,6 +267,27 @@ def create_deployment(
             detail="Cannot deploy to a disabled target.",
         )
 
+    from app.services.governance_service import enforce_governance_policies
+
+    enforce_governance_policies(
+        db,
+        organization_id=organization_id,
+        operation_type="deployment",
+        resource_type="deployment_environment",
+        resource_id=str(env.id),
+        context={
+            "environment_type": env.env_type,
+            "image_ref": canonical_ref,
+            "registry": image.registry,
+            "has_sbom": bool(image.sbom_json or image.sbom_artifact_path),
+            "has_provenance": True,
+            "privileged": False,
+            "has_resource_limits": True,
+        },
+        actor=actor,
+        ip_address=ip_address,
+    )
+
     requires_approval = env.requires_approval
     initial_status = "pending_approval" if requires_approval else "queued"
     approval_status = "pending_approval" if requires_approval else "not_required"

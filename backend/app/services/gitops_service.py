@@ -72,7 +72,7 @@ def create_policy(
         resource_type="gitops_policy",
         resource_id=str(pol.id),
         organization_id=organization_id,
-        actor_user_id=actor.id,
+        actor_user_id=actor.id if actor else None,
         ip_address=ip_address,
         metadata={"mode": pol.reconciliation_mode},
     )
@@ -164,7 +164,7 @@ def create_application(
         resource_type="gitops_application",
         resource_id=str(app_row.id),
         organization_id=organization_id,
-        actor_user_id=actor.id,
+        actor_user_id=actor.id if actor else None,
         ip_address=ip_address,
         metadata={"name": app_row.name, "path": safe_path},
     )
@@ -199,7 +199,7 @@ def sync_and_detect_drift(
     organization_id: uuid.UUID,
     app_id: uuid.UUID,
     payload: GitOpsSyncRequest,
-    actor: User,
+    actor: User | None,
     ip_address: str | None,
 ) -> GitOpsSync:
     app_row = get_application(db, organization_id=organization_id, app_id=app_id)
@@ -357,7 +357,7 @@ def sync_and_detect_drift(
         resource_type="gitops_sync",
         resource_id=str(sync_row.id),
         organization_id=organization_id,
-        actor_user_id=actor.id,
+        actor_user_id=actor.id if actor else None,
         ip_address=ip_address,
         metadata={"commit_sha": payload.commit_sha, "drifts_found": drifts_found},
     )
@@ -512,7 +512,7 @@ def reconcile_application(
         resource_type="gitops_reconciliation",
         resource_id=str(rec.id),
         organization_id=organization_id,
-        actor_user_id=actor.id,
+        actor_user_id=actor.id if actor else None,
         ip_address=ip_address,
         metadata={"application_id": str(app_row.id), "revision": app_row.desired_revision},
     )
@@ -540,7 +540,7 @@ def cancel_reconciliation(
         resource_type="gitops_reconciliation",
         resource_id=str(rec.id),
         organization_id=organization_id,
-        actor_user_id=actor.id,
+        actor_user_id=actor.id if actor else None,
         ip_address=ip_address,
     )
     db.commit()
