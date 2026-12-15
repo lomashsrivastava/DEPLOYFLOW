@@ -14,7 +14,7 @@ import {
   UploadCloud,
   Workflow,
 } from "lucide-react";
-import { ApiError, apiRequest } from "../api/client";
+import { API_BASE, ApiError, apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import type {
   Pipeline,
@@ -168,7 +168,7 @@ export function PipelinesPage() {
     try {
       const [runList, yamlRes] = await Promise.all([
         apiRequest<PipelineExecution[]>(`/pipelines/${p.id}/runs?org_id=${activeOrg.id}`),
-        fetch(`/api/v1/pipelines/${p.id}/yaml-preview?org_id=${activeOrg.id}`, {
+        fetch(`${API_BASE}/pipelines/${p.id}/yaml-preview?org_id=${activeOrg.id}`, {
           headers: { Authorization: `Bearer ${localStorage.getItem("deployflow_access_token") ?? ""}` },
         }).then((r) => (r.ok ? r.text() : "")),
       ]);

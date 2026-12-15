@@ -22,8 +22,12 @@ All source code, virtual environments (`.venv/`), Node dependencies (`frontend/n
 | 11–15 | Readiness report, GitOps drift/reconcile, progressive canary/blue-green, SLSA provenance, PR previews + Celery Beat TTL | Complete (Simulated adapters) |
 | 16–20 | Governance enforcement + Redis OIDC/JWKS, DORA & FinOps, deterministic AI, Service Catalog/IDP, security headers & full backup/restore | Complete (Documented limitations) |
 
-## 3. Installation & Startup
-See [INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md):
+## 3. Installation, Docker, Netlify & Render Deployment
+- **GitHub Repository:** `https://github.com/lomashsrivastava/DEPLOYFLOW` (branch `release/v1.0.0`)
+- **Docker Compose (`core` / `prod`):** See [DOCKER_SETUP_GUIDE.md](DOCKER_SETUP_GUIDE.md) and [DOCKER_ARCHITECTURE.md](DOCKER_ARCHITECTURE.md).
+- **Netlify (Frontend):** See [NETLIFY_DEPLOYMENT_CONFIGURATION.md](NETLIFY_DEPLOYMENT_CONFIGURATION.md) (`netlify.toml` configured for `frontend/` → `dist/` with SPA redirect).
+- **Render (Backend, PG, Redis, Celery):** See [RENDER_DEPLOYMENT_CONFIGURATION.md](RENDER_DEPLOYMENT_CONFIGURATION.md) and [PRODUCTION_ENVIRONMENT_VARIABLES_TEMPLATE.md](PRODUCTION_ENVIRONMENT_VARIABLES_TEMPLATE.md).
+- **Local Development:** See [INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md):
 ```powershell
 docker compose --profile core up -d --wait
 cd backend; ..\.venv\Scripts\alembic.exe -c alembic.ini upgrade head
