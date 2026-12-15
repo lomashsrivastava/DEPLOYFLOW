@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
@@ -43,28 +43,36 @@ export function ServiceCatalogPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const orgId = activeOrg?.id;
+  const loadSeqRef = useRef(0);
+
   const load = useCallback(async () => {
-    if (!activeOrg) return;
+    if (!orgId) return;
+    const seq = ++loadSeqRef.current;
     setLoading(true);
     setError(null);
     try {
-      const qs = new URLSearchParams({ org_id: activeOrg.id });
+      const qs = new URLSearchParams({ org_id: orgId });
       if (search.trim()) qs.set("search", search.trim());
       if (lifecycleFilter) qs.set("lifecycle_status", lifecycleFilter);
       const [svc, deps, tmpls] = await Promise.all([
         apiRequest<CatalogService[]>(`/catalog/services?${qs.toString()}`),
-        apiRequest<CatalogDependency[]>(`/catalog/dependencies?org_id=${activeOrg.id}`),
-        apiRequest<GoldenTemplate[]>(`/catalog/templates?org_id=${activeOrg.id}`),
+        apiRequest<CatalogDependency[]>(`/catalog/dependencies?org_id=${orgId}`),
+        apiRequest<GoldenTemplate[]>(`/catalog/templates?org_id=${orgId}`),
       ]);
+      if (seq !== loadSeqRef.current) return;
       setServices(svc);
       setDependencies(deps);
       setTemplates(tmpls);
     } catch (err) {
+      if (seq !== loadSeqRef.current) return;
       setError(err instanceof Error ? err.message : "Failed to load service catalog.");
     } finally {
-      setLoading(false);
+      if (seq === loadSeqRef.current) {
+        setLoading(false);
+      }
     }
-  }, [activeOrg, search, lifecycleFilter]);
+  }, [orgId, search, lifecycleFilter]);
 
   useEffect(() => {
     void load();

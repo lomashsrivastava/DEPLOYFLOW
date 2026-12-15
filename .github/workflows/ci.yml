@@ -39,8 +39,8 @@ jobs:
       JWT_SECRET_KEY: ci_only_non_production_jwt_secret_key_64_chars_minimum_length_12345
       ENCRYPTION_KEYS: "4a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8="
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r backend/requirements.txt
@@ -49,8 +49,8 @@ jobs:
   frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - run: cd frontend && npm ci && npx tsc --noEmit && npx vitest run --no-file-parallelism && npm run build
@@ -58,5 +58,9 @@ jobs:
   docker-compose-validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: cp .env.example .env && docker compose -f docker-compose.prod.yml config --quiet
+      - uses: actions/checkout@v7
+      - name: Validate production and development Compose configurations
+        run: |
+          cp .env.example .env
+          docker compose -f docker-compose.prod.yml config --quiet
+          docker compose -f docker-compose.yml --profile core config --quiet

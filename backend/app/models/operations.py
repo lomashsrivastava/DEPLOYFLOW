@@ -149,7 +149,7 @@ class TerraformStateRecord(Base):
             ["plan_id", "organization_id"],
             ["infrastructure_plans.id", "infrastructure_plans.organization_id"],
             name="fk_tf_state_plan_org",
-            ondelete="SET NULL",
+            ondelete="RESTRICT",
         ),
         ForeignKeyConstraint(
             ["workspace_id", "organization_id"],
