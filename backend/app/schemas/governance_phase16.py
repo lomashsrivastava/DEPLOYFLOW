@@ -125,3 +125,7 @@ class OIDCCallbackVerifyRequest(BaseModel):
     audience: str
     subject: str
     requested_role: Literal["viewer", "developer", "admin", "owner"] = "viewer"
+    code: str | None = None
+    code_verifier: str | None = None
+    id_token: str | None = None
+    jwks_json: dict[str, Any] | None = None
