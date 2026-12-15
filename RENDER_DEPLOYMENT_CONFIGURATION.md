@@ -24,3 +24,16 @@
 
 ## Plan Limitations
 Render Free web services spin down after inactivity and do not support always-on Background Workers. Use a Starter+ paid plan for production API + Celery worker/Beat.
+
+## Celery Deployment, Redis & Graceful Shutdown
+- **Independent API Service:** `deployflow-api` serves HTTP traffic independently and does not require a running Celery worker to handle synchronous API requests.
+- **Worker & Single-Instance Beat:** Deploy `deployflow-worker` with `--concurrency=1` (or scaled to memory budget) and **at most 1** `deployflow-beat` instance so `cleanup-expired-previews-every-5m` (`300s`) does not enqueue duplicate runs.
+- **Redis & Task Failure Behavior:** Both broker and result backend use `REDIS_URL`. If Redis is temporarily unreachable, Celery retries broker connection on startup; `/api/v1/readiness-report` surfaces `scheduler` / Redis health without crashing the API.
+- **Health Checks & Graceful Shutdown:** `deployflow-api` exposes `/api/v1/health` and handles `SIGTERM` via `uvicorn` graceful shutdown. `celery worker` handles `SIGTERM` with warm shutdown (finishing in-flight tasks before exiting).
+
+## Production PostgreSQL Backup & Recovery Readiness
+- **Backup Procedure:** Use Render Managed PostgreSQL automated backups or run `pg_dump -Fc --no-owner --no-acl "$DATABASE_URL" -f deployflow_$(date -u +%Y%m%dT%H%M%SZ).dump`.
+- **Encrypted / Off-Host Storage:** Encrypt local dumps before off-host upload (e.g., `age` / GPG / KMS-encrypted S3 or GCS bucket); never store unencrypted dumps in Git or public buckets.
+- **Retention Recommendations:** Retain daily snapshots for 7–30 days and weekly snapshots for 90 days.
+- **Restore & Verification:** Restore into an isolated target database first (`pg_restore --clean --if-exists -d "$TARGET_DB_URL" <dump>`), run `alembic -c alembic.ini current`, and verify row counts before promoting.
+- **Limitations:** Local `PROJECT_ROOT/backups/` dumps are single-host only and are not automatically replicated offsite.

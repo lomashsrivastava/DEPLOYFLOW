@@ -16,3 +16,11 @@
 | `GITHUB_OAUTH_CALLBACK_URL` | Render API | Optional | No | `https://<render-api>.onrender.com/api/v1/integrations/github/callback` |
 | `GITHUB_WEBHOOK_CALLBACK_URL` | Render API | Optional | No | `https://<render-api>.onrender.com/api/v1/webhooks/github` |
 | `GHCR_TOKEN` / `GHCR_USERNAME` | Render Worker | Optional | Yes | GitHub PAT (`write:packages`) |
+| `ENABLE_API_DOCS` | Render API | Optional | No | `false` (default in production; set `true` only for temporary diagnostics) |
+| `TRUST_PROXY_HEADERS` | Render API | Optional | No | `true` (trusts `X-Forwarded-Proto` from Render proxy for HTTPS HSTS) |
+
+## Generating & Storing Production Secrets
+- **`JWT_SECRET_KEY`:** Generate a 64+ hex-character secret (`openssl rand -hex 32`). Production startup fails fast if left at the dev default, a placeholder, or `< 32` characters.
+- **`ENCRYPTION_KEYS`:** Generate one or more Fernet keys (`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`). Comma-separate keys to support MultiFernet key rotation (newest key first).
+- **Database URLs:** Render `postgres://` and `postgresql://` URLs are automatically normalized to `postgresql+psycopg://` while preserving credentials, host, port, database name, and `?sslmode=require`.
+- **Storage:** Store all secrets exclusively in Render Environment Variables / Secret Files—never commit `.env` or place secrets in Netlify `VITE_*` variables.
