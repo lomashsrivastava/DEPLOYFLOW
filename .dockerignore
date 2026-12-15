@@ -1,0 +1,17 @@
+.git
+.venv
+__pycache__
+*.pyc
+frontend/node_modules
+frontend/dist
+data
+backups
+.cache
+.tools
+.env
+.env.*
+!.env.example
+*.sql
+*.dump
+*.bak
+.pytest_cache

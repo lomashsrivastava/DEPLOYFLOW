@@ -1,0 +1,62 @@
+name: DEPLOYFLOW CI
+
+on:
+  push:
+    branches: ["main", "master", "release/**"]
+  pull_request:
+    branches: ["main", "master", "release/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: deployflow
+          POSTGRES_PASSWORD: deployflow_ci_password
+          POSTGRES_DB: deployflow
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U deployflow -d deployflow"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql+psycopg://deployflow:deployflow_ci_password@127.0.0.1:5432/deployflow
+      REDIS_URL: redis://127.0.0.1:6379/0
+      JWT_SECRET_KEY: ci_only_non_production_jwt_secret_key_64_chars_minimum_length_12345
+      ENCRYPTION_KEYS: "4a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8="
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements.txt
+      - run: cd backend && alembic -c alembic.ini upgrade head && pytest -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: cd frontend && npm ci && npx tsc --noEmit && npx vitest run --no-file-parallelism && npm run build
+
+  docker-compose-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && docker compose -f docker-compose.prod.yml config --quiet
